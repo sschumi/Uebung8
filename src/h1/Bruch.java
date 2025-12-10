@@ -25,8 +25,9 @@ public class Bruch {
     }
 
     public boolean hasSameValueAs(Bruch b){
-        b.shorten();
-        if (zaehler == b.zaehler && nenner == b.nenner){
+        Bruch h = b;
+        h.shorten();
+        if (zaehler == h.zaehler && nenner == h.nenner){
             return true;
         } else {
             return false;
