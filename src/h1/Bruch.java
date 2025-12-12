@@ -8,7 +8,7 @@ public class Bruch {
         this.nenner = nenner;
     }
 
-    private static int ggT(int x, int y){
+    private int ggT(int x, int y){
         int r = 1;
         while(y != 0){
             r = y;
@@ -25,9 +25,11 @@ public class Bruch {
     }
 
     public boolean hasSameValueAs(Bruch b){
-        Bruch h = b;
+        Bruch h = new Bruch(b.zaehler, b.nenner);
+        Bruch i = new Bruch(this.zaehler, this.nenner);
         h.shorten();
-        if (zaehler == h.zaehler && nenner == h.nenner){
+        i.shorten();
+        if (i.zaehler == h.zaehler && i.nenner == h.nenner){
             return true;
         } else {
             return false;
